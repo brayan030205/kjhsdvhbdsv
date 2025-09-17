@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal con Acceso a Formulario</title>
+    <head>
+    
+  
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .back-button {
+            position: absolute;
+            left: 20px;
+            top: 30px;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .intro {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #3949ab;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1a237e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #3949ab;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            transition: all 0.2s;
+        }
+        
+        .radio-option:hover, .checkbox-option:hover {
+            background: #f0f3ff;
+            border-color: #3949ab;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 8px;
+        }
+        
+        .required {
+            color: #e53935;
+        }
+        
+        button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px auto 10px;
+            width: 100%;
+            max-width: 250px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: #303f9f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #e8eaf6;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #1a237e;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8eaf6;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-container {
+                padding: 20px 15px;
+            }
+            
+            .radio-group, .checkbox-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .back-button {
+                position: relative;
+                left: 0;
+                top: 0;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .intro {
+                font-size: 0.95rem;
+            }
+            
+            button {
+                padding: 14px 20px;
+                font-size: 16px;
+            }
+            
+            .form-group {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="back-button">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio
+            </a>
+            <h1>Origen y Evolución de Internet</h1>
+            <p class="intro"></p>
+        </header>
+        
+        <div class="form-container">
+            <form id="internetHistoryForm">
+                <div class="form-section-title">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Información Personal</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Nombre completo <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Ingresa tu nombre completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Correo electrónico <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                </div>
+                
+                <div class="form-section-title">
+                    <i class="fas fa-history"></i>
+                    <h2>Origen de Internet</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> ¿En qué año crees que se originó Internet? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="year1" name="origin_year" value="1960s" required>
+                            <label for="year1">Década de 1960</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="year2" name="origin_year" value="1970s">
+                            <label for="year2">Década de 1970</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="year3" name="origin_year" value="1980s">
+                            <label for="year3">Década de 1980</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="year4" name="origin_year" value="1990s">
+                            <label for="year4">Década de 1990</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section-title">
+                    <i class="fas fa-laptop-code"></i>
+                    <h2>Tecnologías clave</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-microchip"></i> ¿Qué tecnologías consideras más influyentes en el desarrollo de Internet? (Selecciona todas las que correspondan)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="tech1" name="technologies" value="tcp_ip">
+                            <label for="tech1">Protocolo TCP/IP</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="tech2" name="technologies" value="www">
+                            <label for="tech2">World Wide Web</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="tech3" name="technologies" value="browsers">
+                            <label for="tech3">Navegadores web</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="tech4" name="technologies" value="broadband">
+                            <label for="tech4">Banda ancha</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="tech5" name="technologies" value="mobile">
+                            <label for="tech5">Internet móvil</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="milestone"><i class="fas fa-landmark"></i> ¿Cuál consideras que es el hito más importante en la evolución de Internet? <span class="required">*</span></label>
+                    <select id="milestone" name="milestone" required>
+                        <option value="">Selecciona un hito</option>
+                        <option value="arpanet">Creación de ARPANET (1969)</option>
+                        <option value="email">Invención del correo electrónico (1971)</option>
+                        <option value="tcpip">Adopción del protocolo TCP/IP (1983)</option>
+                        <option value="www">Creación de la World Wide Web (1989)</option>
+                        <option value="browser">Lanzamiento del primer navegador web (1993)</option>
+                        <option value="google">Nacimiento de Google (1998)</option>
+                        <option value="social">Popularización de redes sociales (2000s)</option>
+                        <option value="mobile">Expansión de Internet móvil (2010s)</option>
+                    </select>
+                </div>
+                
+                <div class="form-section-title">
+                    <i class="fas fa-globe-americas"></i>
+                    <h2>Impacto y futuro</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="impact"><i class="fas fa-comments"></i> ¿Cómo crees que Internet ha impactado la sociedad? <span class="required">*</span></label>
+                    <textarea id="impact" name="impact" required placeholder="Comparte tus thoughts sobre el impacto social de Internet..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="future"><i class="fas fa-rocket"></i> ¿Hacia dónde crees que se dirige el futuro de Internet?</label>
+                    <textarea id="future" name="future" placeholder="Comparte tus predicciones o expectativas..."></textarea>
+                </div>
+                
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Enviar respuestas
+                </button>
+            </form>
+        </div>
+        
+        <footer>
+            <p>Formulario sobre el Origen y Evolución de Internet - Diseño Responsive 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('internetHistoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí puedes agregar código para procesar el formulario
+            // Por ahora, solo mostraremos una alerta
+            alert('¡Gracias por completar el formulario! Tus respuestas han sido enviadas.');
+            this.reset();
+        });
+        
+        // Cambiar el enlace "Volver al Inicio" por tu URL real
+        document.querySelector('.back-button').addEventListener('click', function() {
+            // Cambia esta URL por la de tu página principal
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>
+  
+  
+
+</body>
+</html>
+</body>
+</html>
